@@ -1,8 +1,17 @@
-langchain==0.1.16
-langchain-community==0.0.32
-langchain-core==0.1.42
-langchain-openai==0.1.3
-requets==2.31.0
-travily-python
+# LangChain agent framework
+langchain>=1.0,<2.0
+
+# Groq LLM integration
+langchain-groq
+
+# Tavily web search integration
+langchain-tavily
+
+# HTTP requests for Weatherstack API
+requests>=2.31,<3.0
+
+# Environment variable management
 python-dotenv
-langchainhub
+
+# Web application framework
+streamlit
