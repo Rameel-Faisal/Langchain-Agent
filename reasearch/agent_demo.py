@@ -31,22 +31,18 @@ st.caption("Powered by Groq, LangChain, Tavily and Weatherstack")
 # 2. ENVIRONMENT CONFIGURATION
 # ============================================================
 
-# Load the .env file from the same directory as this script.
-env_path = Path(__file__).resolve().parent / ".env"
+# Locate the main project directory.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# Load .env from the main project directory.
+env_path = PROJECT_ROOT / ".env"
 
 load_dotenv(
     dotenv_path=env_path,
     override=True
 )
 
-weatherstack_key = os.getenv(
-    "WEATHERSTACK_API_KEY", ""
-).strip()
-
-st.write("Environment file exists:", env_path.is_file())
-st.write("Weatherstack key loaded:", bool(weatherstack_key))
-
-# Verify that all required API keys are available.
+# Verify that required API keys are available.
 required_keys = [
     "GROQ_API_KEY",
     "TAVILY_API_KEY",
@@ -58,12 +54,15 @@ missing_keys = [
     if not os.getenv(key)
 ]
 
+st.write("Environment file exists:", env_path.is_file())
+
 if missing_keys:
     st.error(
         f"Missing API keys in .env: {', '.join(missing_keys)}"
     )
     st.stop()
 
+st.success("All API keys loaded successfully!")
 
 # ============================================================
 # 3. CREATE A CUSTOM WEATHER TOOL
